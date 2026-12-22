@@ -1,0 +1,536 @@
+:root {
+  --bg: #f3ede0;
+  --bg-glow: #dfe8cf;
+  --paper: #fffbf3;
+  --ink: #1c1915;
+  --muted: #4a433a;
+  --line: #e0d6c4;
+  --forest: #1b3a2a;
+  --forest-mid: #234832;
+  --leaf: #1a4d36;
+  --sage: #dce8d4;
+  --gold: #b8892e;
+  --gold-soft: #f4e6c4;
+  --stone: #e8e2d6;
+  --taken-bg: #ece7dc;
+  --taken-ink: #3f3a33;
+  --danger-bg: #f8e4dc;
+  --danger-ink: #7a2e1f;
+  --pending: #7a4208;
+  --shadow: 0 8px 24px rgba(28, 36, 24, 0.08), 0 1px 2px rgba(28, 36, 24, 0.06);
+  --radius: 16px;
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 50% -80px, var(--bg-glow), transparent 70%),
+    var(--bg);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.site-header {
+  background: var(--forest);
+  color: #fff;
+  padding: 1.35rem 0 1.25rem;
+  border-bottom: 5px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.16);
+}
+
+.site-header .inner,
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.brand h1 .troop,
+.brand h1 .page { display: inline; }
+.brand h1 .sep { font-weight: 500; }
+
+#me {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+}
+
+#me b {
+  font-weight: 700;
+}
+
+.offlist {
+  display: block;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #e3b5a8;
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: #e8efe4;
+}
+
+main {
+  padding-top: 1rem;
+  padding-bottom: 5rem;
+}
+
+.loading, .empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* Meeting cards */
+.mtg {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 0.85rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.mtg.none {
+  opacity: 1;
+  background: #D6EAF8;
+  box-shadow: none;
+  border: 1.5px solid #a9cce3;
+  border-left: 5px solid #1B4F72;
+}
+
+.mtg.none h2,
+.mtg.none .no-meeting-title {
+  color: #1B4F72;
+  font-weight: 700;
+}
+
+.no-meeting-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1B4F72;
+  line-height: 1.3;
+}
+
+.mtg.special {
+  border-color: #d7bf7a;
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(184, 137, 46, 0.18);
+}
+
+.mtg-head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 0.15rem;
+}
+
+.date-badge {
+  flex: 0 0 4.15rem;
+  width: 4.15rem;
+  text-align: center;
+  background: var(--forest);
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.4rem 0.25rem 0.45rem;
+  line-height: 1;
+}
+
+.mtg.none .date-badge {
+  background: #1B4F72;
+}
+
+.mtg.none .date-badge .dow,
+.mtg.none .date-badge .mon {
+  color: #D6EAF8;
+}
+
+.mtg.special .date-badge {
+  background: #5a3e12;
+}
+
+.date-badge .dow,
+.date-badge .mon {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.date-badge .day {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 650;
+  margin: 0.18rem 0 0.12rem;
+  color: #fff;
+}
+
+.mtg-titles { flex: 1; min-width: 0; }
+
+.mtg h2 {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  margin: 0.05rem 0 0.2rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--leaf);
+  font-weight: 650;
+}
+
+.meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+h2 .tag {
+  margin-left: 0.45rem;
+  vertical-align: 0.25em;
+  font-family: var(--sans);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #5a3e12;
+  margin-left: 0;
+}
+
+.tag.kind-no_meeting {
+  background: #e4e0d6;
+  color: #3f3a33;
+}
+
+.tag.kind-court_of_honor,
+.tag.special {
+  background: #5a3e12;
+  color: #fff8e8;
+}
+
+.tag.proposed {
+  background: #f3d9a4;
+  color: #5a3e12;
+}
+
+/* Role rows */
+.role {
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0 0.7rem;
+  margin-top: 0.15rem;
+}
+
+.role:first-of-type,
+.mtg-head + .role { margin-top: 0.7rem; }
+
+.role b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.plan {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+}
+
+.note {
+  font-size: 0.84rem;
+  color: var(--pending);
+  margin: 0.2rem 0 0;
+}
+
+.docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: baseline;
+  margin: 0.4rem 0 0.15rem;
+  font-size: 0.88rem;
+}
+
+.docs a {
+  color: var(--leaf);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+.docs a:hover { color: var(--forest); }
+
+.docs .note { margin: 0; font-weight: 500; }
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  align-items: center;
+}
+
+.slots > span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  padding: 0.55rem 0.85rem;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.open {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
+}
+
+button.open:hover { background: var(--forest); border-color: var(--forest); }
+
+button.mine {
+  background: var(--sage);
+  border-color: var(--forest-mid);
+  color: var(--forest);
+}
+
+button.mine:hover { background: #cfe0c6; }
+
+button.taken {
+  background: var(--taken-bg);
+  border-color: #d3ccc0;
+  color: var(--taken-ink);
+  cursor: default;
+  font-weight: 600;
+}
+
+.hist {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.55rem 0.85rem;
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--stone);
+  color: var(--taken-ink);
+  border: 1px dashed #c0b7a6;
+}
+
+.pending {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pending);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+button.small {
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 0.35rem 0.65rem;
+  min-height: 36px;
+  border-color: #cfc4ae;
+  background: transparent;
+  color: var(--muted);
+}
+
+button.small:hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:disabled { cursor: default; }
+
+
+/* Info-only troop events (no sign-up) */
+.mtg.event {
+  background: #f4f6f8;
+  border: 1.5px solid #c5d0d8;
+  box-shadow: none;
+  border-left: 5px solid #3d6a82;
+}
+
+.mtg.event .date-badge {
+  background: #3d6a82;
+}
+
+.mtg.event .date-badge .dow,
+.mtg.event .date-badge .mon {
+  color: #e6f1f6;
+}
+
+.mtg.event .subtitle {
+  color: #2a4d5e;
+}
+
+.tag-event {
+  background: #d7e4eb;
+  color: #1e3d4b;
+  text-transform: uppercase;
+}
+
+/* Hit the Trail — distinct trail-orange treatment */
+.mtg.event.htt,
+.mtg.htt {
+  background: #fbf1e6;
+  border: 1.5px solid #e8b789;
+  border-left: 5px solid #9a3f0c;
+}
+
+.mtg.event.htt .date-badge,
+.mtg.htt .date-badge {
+  background: #9a3f0c;
+}
+
+.mtg.event.htt .date-badge .dow,
+.mtg.event.htt .date-badge .mon,
+.mtg.htt .date-badge .dow,
+.mtg.htt .date-badge .mon {
+  color: #ffefd8;
+}
+
+.mtg.event.htt .subtitle,
+.mtg.htt .subtitle,
+.mtg.htt .htt-title {
+  color: #8b3a0c;
+}
+
+.htt-title {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.tag-htt {
+  background: #9a3f0c;
+  color: #fff8f0;
+  text-transform: uppercase;
+}
+
+#msg {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--forest);
+  color: #fff;
+  text-align: center;
+  font-weight: 650;
+  box-shadow: 0 -6px 20px rgba(27, 58, 42, 0.18);
+}
+
+#msg:empty { display: none; }
+
+@media (min-width: 640px) {
+  .site-header { padding: 1.7rem 0 1.45rem; }
+  .site-header .inner,
+  main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  main { padding-top: 1.35rem; padding-bottom: 5rem; }
+  .mtg { padding: 1.15rem 1.2rem 1rem; }
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+    align-items: start;
+  }
+  .slots { margin-top: 0; }
+  button.open, button.mine, button.taken, .hist { white-space: nowrap; }
+}
+
+@media (max-width: 639px) {
+  .site-header { padding: 1.45rem 0 1.3rem; }
+  .brand {
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--gold);
+  }
+  .brand h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .brand h1 .sep { display: none; }
+  .brand h1 .page {
+    margin-top: 0.4rem;
+    padding-top: 0.42rem;
+    border-top: 1px solid rgba(243, 228, 192, 0.42);
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    line-height: 1.2;
+  }
+  #me { margin-top: 0.85rem; font-size: 1.05rem; }
+  .hint { margin-top: 0.35rem; color: #eef3ea; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

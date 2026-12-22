@@ -1,0 +1,9 @@
+date,meeting status,start,end,location,program group,branch,step number,step name,Connect activity name,leader slot type,slots needed,current signup,source,notes
+2026-12-03,Meeting,6:30 PM,8:00 PM,TEST Location,Woodland Trail,TEST Branch A,1,TEST Step A1,,Lesson Leader,1,open,TEST data,TEST
+2026-12-03,Meeting,6:30 PM,8:00 PM,TEST Location,Troop,,,,,Games,1,Test Historical Person (SignUpGenius),TEST data,TEST historical row
+2026-12-10,Meeting,6:30 PM,8:00 PM,TEST Location,Woodland Trail,TEST Branch B,2,TEST Step B2,,Lesson Leader,1,open,TEST data,TEST
+2026-12-10,Meeting,6:30 PM,8:00 PM,TEST Location,Troop,,,,,Games,1,open,TEST data,TEST
+2026-12-17,Meeting,6:30 PM,8:00 PM,TEST Location,Woodland Trail,TEST Branch C,3,TEST Step C3,,Lesson Leader,1,open,TEST data. proposed - Example Leader to confirm,TEST
+2026-12-17,Meeting,6:30 PM,8:00 PM,TEST Location,Troop,,,,,Games,1,open,TEST data. proposed - Example Leader to confirm,TEST
+2026-12-24,Meeting,6:30 PM,8:00 PM,TEST Location,Woodland Trail,TEST Branch D,4,TEST Step D4,,Lesson Leader,1,open,TEST data,TEST
+2026-12-24,Meeting,6:30 PM,8:00 PM,TEST Location,Troop,,,,,Games,1,open,TEST data,TEST

@@ -1,0 +1,16 @@
+name = "troop-leaders"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "troop-leaders"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# Optional webhook invoked after a slot claim/unclaim:
+ROUTINE_WEBHOOK_URL = ""
+# Cloudflare Access team domain and Application Audience (AUD) tag:
+ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_YOUR_CLOUDFLARE_ACCESS_AUD"
+# Set secret via: npx wrangler pages secret put ROUTINE_WEBHOOK_SECRET

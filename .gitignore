@@ -1,0 +1,31 @@
+# Local wrangler state and dependencies
+.wrangler/
+node_modules/
+
+# Secrets / local env
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Import working files (can hold roster emails / Access policy bodies)
+.import/
+roster*.csv
+*-roster*.csv
+access-policy*.json
+
+# Local backups and D1 database snapshots/dumps
+backups/
+backup-before-*/
+*-snapshot.sql
+*-dump.sql
+dump*.sql
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Redesign screenshots (binary PNGs, kept locally)
+screenshots-redesign/
+
+wrangler.toml
+.env
